@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- Package Information -->
+    <PackageId>Mailchk</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Mailchk</Authors>
+    <Company>Mailchk</Company>
+    <Product>Mailchk .NET SDK</Product>
+    <Description>Official .NET SDK for the Mailchk email validation API. Detect disposable emails, verify MX records, check SPF/DMARC, and protect your platform from fake signups.</Description>
+    <Copyright>Copyright © Mailchk 2024</Copyright>
+    
+    <!-- NuGet Package Information -->
+    <PackageProjectUrl>https://mailchk.io</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageTags>email;validation;disposable-email;temporary-email;email-verification;email-checker;mx-record;email-api;mailchk</PackageTags>
+    <PackageReleaseNotes>
+      Initial release of the Mailchk .NET SDK.
+      Features:
+      - Email validation API
+      - Disposable email detection
+      - Risk scoring and deliverability analysis
+      - Bulk email validation
+      - Async/await support
+      - Dependency injection integration
+      - .NET Standard 2.0 compatibility
+    </PackageReleaseNotes>
+    
+    <!-- Repository Information -->
+    <RepositoryUrl>https://github.com/mailchk/mailchk-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryBranch>main</RepositoryBranch>
+    
+    <!-- Source Link -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="6.0.0" />
+    <PackageReference Include="System.Text.Json" Version="6.0.0" />
+    
+    <!-- Source Link Support -->
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="\" Condition="Exists('..\..\icon.png')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mailchk.Tests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+</Project>
